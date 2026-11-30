@@ -8,7 +8,10 @@ class FoodController extends GetxController {
 
   var subtotal = 0.0.obs;
   var ppn = 0.0.obs;
+  var diskonPersen = 0.obs;
+  var diskon = 0.0.obs;
   var totalBayar = 0.0.obs;
+  var jumlahBeli = 0.obs;
   var isCalculated = false.obs;
 
   @override
@@ -51,7 +54,22 @@ class FoodController extends GetxController {
 
     subtotal.value = makanan.harga * jumlah;
     ppn.value = subtotal.value * 0.05;
-    totalBayar.value = subtotal.value + ppn.value;
+
+    if (subtotal.value > 1000000) {
+      diskonPersen.value = 30;
+    } else if (subtotal.value >= 500000 && subtotal.value <= 1000000) {
+      diskonPersen.value = 20;
+    } else if (subtotal.value > 200000 && subtotal.value < 500000) {
+      diskonPersen.value = 10;
+    } else if (subtotal.value >= 100000 && subtotal.value <= 200000) {
+      diskonPersen.value = 5;
+    } else {
+      diskonPersen.value = 0;
+    }
+
+    jumlahBeli.value = jumlah;
+    diskon.value = subtotal.value * (diskonPersen.value / 100);
+    totalBayar.value = subtotal.value + ppn.value - diskon.value;
     isCalculated.value = true;
   }
 }

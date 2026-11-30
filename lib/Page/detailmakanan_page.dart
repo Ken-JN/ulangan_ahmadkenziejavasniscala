@@ -289,7 +289,7 @@ class DetailmakananPage extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text("Jumlah Makanan"),
-                            Text("${controller.txtJumlah.text} porsi"),
+                            Text("${controller.jumlahBeli.value} porsi"),
                           ],
                         ),
                         const Divider(height: 16),
@@ -308,8 +308,19 @@ class DetailmakananPage extends StatelessWidget {
                           children: [
                             const Text("PPN (5%)"),
                             Text(
-                              "Rp ${controller.ppn.value.toStringAsFixed(0)}",
+                              "+ Rp ${controller.ppn.value.toStringAsFixed(0)}",
                               style: TextStyle(color: Colors.orange.shade800),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Diskon (${controller.diskonPersen.value}%)"),
+                            Text(
+                              "- Rp ${controller.diskon.value.toStringAsFixed(0)}",
+                              style: const TextStyle(color: Colors.green),
                             ),
                           ],
                         ),

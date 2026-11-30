@@ -68,7 +68,7 @@ class CartController extends GetxController {
       diskonPersen.value = 30;
     } else if (subtotal.value >= 500000 && subtotal.value <= 1000000) {
       diskonPersen.value = 20;
-    } else if (subtotal.value > 200000 && subtotal.value <= 400000) {
+    } else if (subtotal.value > 200000 && subtotal.value < 500000) {
       diskonPersen.value = 10;
     } else if (subtotal.value >= 100000 && subtotal.value <= 200000) {
       diskonPersen.value = 5;
