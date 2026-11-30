@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ulangan_ahmadkenziejavasniscala/routes.dart';
 import 'package:get/get.dart';
 import 'package:ulangan_ahmadkenziejavasniscala/Controller/homepage_controller.dart';
+import 'package:ulangan_ahmadkenziejavasniscala/routes.dart';
 
 class HomeMenu extends StatelessWidget {
   HomeMenu({super.key});
@@ -11,56 +11,104 @@ class HomeMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("List Makanan")),
-      body: Container(
-        margin: const EdgeInsets.all(15),
-        height: 140,
-        child: Obx(
-          () => ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: controller.listMakanan.length,
-            itemBuilder: (context, index) {
-              final makanan = controller.listMakanan[index];
+      appBar: AppBar(
+        title: const Text("Katalog Makanan"),
+        backgroundColor: Colors.orange,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+      body: Obx(
+        () => ListView.builder(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          itemCount: controller.listMakanan.length,
+          itemBuilder: (context, index) {
+            final makanan = controller.listMakanan[index];
 
-              return InkWell(
+            return Card(
+              elevation: 4,
+              margin: const EdgeInsets.only(bottom: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
                 onTap: () {
                   Get.toNamed(Routes.detailmakanan, arguments: makanan);
                 },
-                child: Card(
-                  elevation: 10,
-                  child: Container(
-                    width: 160,
-                    margin: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          makanan.namaMakanan,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      // Gambar Makanan
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.network(
+                          makanan.gambar,
+                          width: 85,
+                          height: 85,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              width: 85,
+                              height: 85,
+                              color: Colors.orange.shade100,
+                              child: const Icon(
+                                Icons.fastfood,
+                                color: Colors.orange,
+                                size: 36,
+                              ),
+                            );
+                          },
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          "Harga: ${makanan.hargaMakanan}",
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 16),
+                      ),
+                      const SizedBox(width: 14),
+                      // Detail Makanan
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              makanan.namaMakanan,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              "Rp ${makanan.harga.toStringAsFixed(0)}",
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.deepOrange,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              makanan.deskripsiMakanan,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey.shade600,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: Colors.grey,
+                      ),
+                    ],
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
   }
 }
-

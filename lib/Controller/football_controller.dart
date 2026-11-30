@@ -1,12 +1,9 @@
-
 import 'package:ulangan_ahmadkenziejavasniscala/Models/team_model.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class FootballController extends GetxController {
   var isLoading = false.obs;
-
-  var footballModel = Rxn<PremierLeagueModel>();
   var listTeam = <Team>[].obs;
 
   @override
@@ -27,11 +24,9 @@ class FootballController extends GetxController {
 
       isLoading.value = false;
       if (response.statusCode == 200) {
-        footballModel.value = premierLeagueModelFromJson(response.body);
-
-        if (footballModel.value != null &&
-            footballModel.value!.teams.isNotEmpty) {
-          listTeam.value = footballModel.value!.teams;
+        final footballModel = premierLeagueModelFromJson(response.body);
+        if (footballModel.teams.isNotEmpty) {
+          listTeam.value = footballModel.teams;
         } else {
           Get.snackbar("Failed", "Data is empty");
         }

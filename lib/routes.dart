@@ -2,7 +2,6 @@
 import 'package:ulangan_ahmadkenziejavasniscala/Menu/home_menu.dart';
 import 'package:ulangan_ahmadkenziejavasniscala/Page/detailmakanan_page.dart';
 import 'package:ulangan_ahmadkenziejavasniscala/Page/mainmenu_page.dart';
-import 'package:ulangan_ahmadkenziejavasniscala/test.dart';
 import 'package:ulangan_ahmadkenziejavasniscala/Page/login_page.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 

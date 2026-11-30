@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController txtController;
+  // ignore: non_constant_identifier_names
   final String MyHint;
   final Color textColor;
   final bool isNumber;
