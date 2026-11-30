@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:ulangan_ahmadkenziejavasniscala/Controller/cart_controller.dart';
 import 'package:ulangan_ahmadkenziejavasniscala/Controller/food_controller.dart';
+import 'package:ulangan_ahmadkenziejavasniscala/routes.dart';
 
 class DetailmakananPage extends StatelessWidget {
   DetailmakananPage({super.key});
 
   final FoodController controller = Get.put(FoodController());
+  final CartController cartController = Get.put(CartController());
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +18,21 @@ class DetailmakananPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Transaksi Pembelian"),
-        backgroundColor: Color.fromARGB(255, 0, 255, 68),
+        backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
+        actions: [
+          Obx(
+            () => IconButton(
+              onPressed: () {
+                Get.toNamed(Routes.keranjang);
+              },
+              icon: Badge(
+                label: Text("${cartController.keranjang.length}"),
+                child: const Icon(Icons.shopping_cart),
+              ),
+            ),
+          ),
+        ],
       ),
       body: Obx(
         () => SingleChildScrollView(
@@ -45,12 +61,12 @@ class DetailmakananPage extends StatelessWidget {
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
                             height: 180,
-                            color: Color.fromARGB(255, 0, 255, 68),
+                            color: Colors.orange.shade100,
                             child: const Center(
                               child: Icon(
                                 Icons.fastfood,
                                 size: 60,
-                                color: Color.fromARGB(255, 0, 255, 68),
+                                color: Colors.orange,
                               ),
                             ),
                           );
@@ -79,7 +95,7 @@ class DetailmakananPage extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
-                                  color: Color.fromARGB(255, 0, 122, 33),
+                                  color: Colors.deepOrange,
                                 ),
                               ),
                             ],
@@ -124,8 +140,8 @@ class DetailmakananPage extends StatelessWidget {
                         children: [
                           IconButton.filled(
                             style: IconButton.styleFrom(
-                              backgroundColor: Color.fromARGB(255, 0, 255, 68),
-                              foregroundColor: Color.fromARGB(255, 0, 118, 32),
+                              backgroundColor: Colors.orange.shade100,
+                              foregroundColor: Colors.deepOrange,
                             ),
                             onPressed: () => controller.kurangJumlah(),
                             icon: const Icon(Icons.remove),
@@ -157,8 +173,8 @@ class DetailmakananPage extends StatelessWidget {
                           const SizedBox(width: 12),
                           IconButton.filled(
                             style: IconButton.styleFrom(
-                              backgroundColor: Color.fromARGB(255, 0, 255, 68),
-                              foregroundColor: Color.fromARGB(255, 0, 118, 31),
+                              backgroundColor: Colors.orange.shade100,
+                              foregroundColor: Colors.deepOrange,
                             ),
                             onPressed: () => controller.tambahJumlah(),
                             icon: const Icon(Icons.add),
@@ -169,16 +185,52 @@ class DetailmakananPage extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         height: 48,
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          onPressed: () {
+                            if (controller.txtJumlah.text.isEmpty) {
+                              return;
+                            }
+                            int jumlah = int.parse(controller.txtJumlah.text);
+                            if (jumlah <= 0) {
+                              return;
+                            }
+                            cartController.tambahKeKeranjang(makanan, jumlah);
+                            Get.toNamed(Routes.keranjang);
+                          },
+                          icon: const Icon(
+                            Icons.add_shopping_cart,
+                            color: Colors.white,
+                          ),
+                          label: const Text(
+                            "Tambah ke Keranjang",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 48,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Color.fromARGB(255, 0, 255, 68),
+                            backgroundColor: Colors.orange,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
                           onPressed: () => controller.hitung(),
                           child: const Text(
-                            "Bayar",
+                            "Bayar Langsung",
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -199,7 +251,7 @@ class DetailmakananPage extends StatelessWidget {
                   elevation: 5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    side: const BorderSide(color: Color.fromARGB(255, 0, 255, 68), width: 1.2),
+                    side: const BorderSide(color: Colors.orange, width: 1.2),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -257,7 +309,7 @@ class DetailmakananPage extends StatelessWidget {
                             const Text("PPN (5%)"),
                             Text(
                               "Rp ${controller.ppn.value.toStringAsFixed(0)}",
-                              style: TextStyle(color: Color.fromARGB(255, 0, 255, 68)),
+                              style: TextStyle(color: Colors.orange.shade800),
                             ),
                           ],
                         ),
@@ -277,7 +329,7 @@ class DetailmakananPage extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.bold,
-                                color: Color.fromARGB(255, 0, 114, 30),
+                                color: Colors.deepOrange,
                               ),
                             ),
                           ],

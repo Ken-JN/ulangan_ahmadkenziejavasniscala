@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:ulangan_ahmadkenziejavasniscala/Controller/cart_controller.dart';
 import 'package:ulangan_ahmadkenziejavasniscala/Controller/homepage_controller.dart';
 import 'package:ulangan_ahmadkenziejavasniscala/routes.dart';
 
@@ -7,6 +8,7 @@ class HomeMenu extends StatelessWidget {
   HomeMenu({super.key});
 
   final HomepageController controller = Get.put(HomepageController());
+  final CartController cartController = Get.put(CartController());
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +18,19 @@ class HomeMenu extends StatelessWidget {
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
         centerTitle: true,
+        actions: [
+          Obx(
+            () => IconButton(
+              onPressed: () {
+                Get.toNamed(Routes.keranjang);
+              },
+              icon: Badge(
+                label: Text("${cartController.keranjang.length}"),
+                child: const Icon(Icons.shopping_cart),
+              ),
+            ),
+          ),
+        ],
       ),
       body: Obx(
         () => ListView.builder(
@@ -40,7 +55,6 @@ class HomeMenu extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // Gambar Makanan
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: Image.network(
@@ -63,7 +77,6 @@ class HomeMenu extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 14),
-                      // Detail Makanan
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
