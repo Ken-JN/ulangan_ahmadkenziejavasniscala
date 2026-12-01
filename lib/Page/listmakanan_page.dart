@@ -30,9 +30,6 @@ class ListMakananPage extends StatelessWidget {
                   child: const Icon(Icons.delete, color: Colors.white),
                 ),
                 child: InkWell(
-                  onTap: () {
-                    Get.toNamed(Routes.detailmakanan, arguments: makanan);
-                  },
                   child: Card(
                     elevation: 10,
                     child: Container(
