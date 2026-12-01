@@ -42,19 +42,6 @@ class DetailmakananPage extends StatelessWidget {
                         width: double.infinity,
                         height: 200,
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            height: 180,
-                            color: Color.fromARGB(255, 0, 255, 68),
-                            child: const Center(
-                              child: Icon(
-                                Icons.fastfood,
-                                size: 60,
-                                color: Color.fromARGB(255, 0, 255, 68),
-                              ),
-                            ),
-                          );
-                        },
                       ),
                     ),
                     Padding(
@@ -89,7 +76,7 @@ class DetailmakananPage extends StatelessWidget {
                             makanan.deskripsiMakanan,
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.grey.shade700,
+                              color: Colors.grey,
                               height: 1.4,
                             ),
                           ),
@@ -120,50 +107,26 @@ class DetailmakananPage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          IconButton.filled(
-                            style: IconButton.styleFrom(
-                              backgroundColor: Color.fromARGB(255, 0, 255, 68),
-                              foregroundColor: Color.fromARGB(255, 0, 118, 32),
-                            ),
-                            onPressed: () => controller.kurangJumlah(),
-                            icon: const Icon(Icons.remove),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: TextField(
-                              controller: controller.txtJumlah,
-                              keyboardType: TextInputType.number,
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly,
-                              ],
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: "Jumlah",
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          IconButton.filled(
-                            style: IconButton.styleFrom(
-                              backgroundColor: Color.fromARGB(255, 0, 255, 68),
-                              foregroundColor: Color.fromARGB(255, 0, 118, 31),
-                            ),
-                            onPressed: () => controller.tambahJumlah(),
-                            icon: const Icon(Icons.add),
-                          ),
+                      TextField(
+                        controller: controller.txtJumlah,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
                         ],
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: "Jumlah",
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 12,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 18),
                       SizedBox(
